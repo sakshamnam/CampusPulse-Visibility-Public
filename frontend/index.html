@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusPulse — Centralized Campus Community Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-indigo"></div>
+    <div class="orb orb-cyan"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" data-nav="dashboard">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <div class="brand-text">
+            <span class="brand-name">CampusPulse</span>
+            <span class="brand-tag">Campus OS</span>
+          </div>
+        </a>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-label">Workspace</span>
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <rect x="3" y="3" width="7" height="9" rx="1.5" />
+            <rect x="14" y="3" width="7" height="5" rx="1.5" />
+            <rect x="14" y="12" width="7" height="9" rx="1.5" />
+            <rect x="3" y="16" width="7" height="5" rx="1.5" />
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-view="announcements">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M3 11l18-5v12L3 13v-2z" stroke-linejoin="round" />
+            <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" stroke-linecap="round" />
+          </svg>
+          <span>Announcements</span>
+          <span id="navBadgeAnnouncements" class="nav-badge">0</span>
+        </button>
+
+        <button class="nav-item" data-view="events">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round" />
+          </svg>
+          <span>Campus Events</span>
+          <span id="navBadgeEvents" class="nav-badge">0</span>
+        </button>
+
+        <button class="nav-item" data-view="lost-found">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+          </svg>
+          <span>Lost &amp; Found</span>
+          <span id="navBadgeLostFound" class="nav-badge">0</span>
+        </button>
+
+        <button class="nav-item" data-view="issues">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <path d="M12 9v4M12 17h.01" stroke-linecap="round" />
+          </svg>
+          <span>Report an Issue</span>
+          <span id="navBadgeIssues" class="nav-badge">0</span>
+        </button>
+
+        <span class="nav-section-label">Intelligence</span>
+        <button class="nav-item" data-view="ai">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" stroke-linejoin="round" />
+            <path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z" stroke-linejoin="round" />
+          </svg>
+          <span>AI Summarizer</span>
+          <span class="nav-pill">Gemini</span>
+        </button>
+      </nav>
+
+      <!-- Live System Health Widget -->
+      <div class="sidebar-footer">
+        <div class="health-card">
+          <div class="health-card-header">
+            <span>System Status</span>
+            <button id="refreshHealthBtn" class="icon-btn-sm" title="Refresh system health" aria-label="Refresh system health">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 4v6h-6M1 20v-6h6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+          <div class="health-rows">
+            <div class="health-row">
+              <span>API (:5001)</span>
+              <span id="healthApiStatus" class="status-dot status-checking">Checking</span>
+            </div>
+            <div class="health-row">
+              <span>MongoDB</span>
+              <span id="healthDbStatus" class="status-dot status-checking">Checking</span>
+            </div>
+            <div class="health-row">
+              <span>Gemini AI</span>
+              <span id="healthAiStatus" class="status-dot status-checking">Checking</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12h18M3 6h18M3 18h18" stroke-linecap="round" />
+            </svg>
+          </button>
+          <div>
+            <h1 id="pageTitle" class="page-title">Campus Dashboard</h1>
+            <p id="pageSubtitle" class="page-subtitle">Real-time overview of campus announcements, events, items &amp; issues</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="globalRefreshBtn" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 4v6h-6M1 20v-6h6" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Sync Data</span>
+          </button>
+          <button id="quickAiBtn" class="btn btn-primary" data-goto="ai">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+            </svg>
+            <span>AI Summarize</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Global Backend/DB Configuration Alert Banner -->
+      <div id="connectionBanner" class="alert-banner hidden" role="alert"></div>
+
+      <!-- Main Content Views -->
+      <main class="content">
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard" class="view active">
+          <div class="kpi-grid">
+            <article class="glass-card kpi-card" data-goto="announcements">
+              <div class="kpi-header">
+                <span class="kpi-label">Announcements</span>
+                <span class="kpi-icon kpi-indigo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 11l18-5v12L3 13v-2z" />
+                  </svg>
+                </span>
+              </div>
+              <div id="statAnnouncements" class="kpi-value">—</div>
+              <div class="kpi-meta">Published campus notices</div>
+            </article>
+
+            <article class="glass-card kpi-card" data-goto="events">
+              <div class="kpi-header">
+                <span class="kpi-label">Upcoming Events</span>
+                <span class="kpi-icon kpi-cyan">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M3 10h18" />
+                  </svg>
+                </span>
+              </div>
+              <div id="statEvents" class="kpi-value">—</div>
+              <div id="statEventsMeta" class="kpi-meta">Total registrations: —</div>
+            </article>
+
+            <article class="glass-card kpi-card" data-goto="lost-found">
+              <div class="kpi-header">
+                <span class="kpi-label">Open Lost &amp; Found</span>
+                <span class="kpi-icon kpi-amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M21 21l-4.35-4.35" />
+                  </svg>
+                </span>
+              </div>
+              <div id="statLostFound" class="kpi-value">—</div>
+              <div id="statLostFoundMeta" class="kpi-meta">Total items logged: —</div>
+            </article>
+
+            <article class="glass-card kpi-card" data-goto="issues">
+              <div class="kpi-header">
+                <span class="kpi-label">Active Issues</span>
+                <span class="kpi-icon kpi-rose">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <path d="M12 9v4M12 17h.01" />
+                  </svg>
+                </span>
+              </div>
+              <div id="statIssues" class="kpi-value">—</div>
+              <div id="statIssuesMeta" class="kpi-meta">Total reports: —</div>
+            </article>
+          </div>
+
+          <div class="quick-actions glass-card">
+            <div class="quick-actions-info">
+              <h2>Quick Campus Actions</h2>
+              <p>Post updates, create events, report missing items, or flag campus issues in one click.</p>
+            </div>
+            <div class="quick-actions-buttons">
+              <button class="btn btn-secondary" data-goto="announcements">+ Post Announcement</button>
+              <button class="btn btn-secondary" data-goto="events">+ Create Event</button>
+              <button class="btn btn-secondary" data-goto="lost-found">+ Report Lost/Found</button>
+              <button class="btn btn-secondary" data-goto="issues">+ Report Issue</button>
+            </div>
+          </div>
+
+          <div class="dashboard-split">
+            <section class="glass-card panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Recent Announcements</h2>
+                  <p class="panel-sub">Latest campus notices from MongoDB</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-goto="announcements">View All</button>
+              </div>
+              <div id="dashboardAnnouncementsList" class="stack-list">
+                <div class="loading-state">Loading announcements...</div>
+              </div>
+            </section>
+
+            <section class="glass-card panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Upcoming Events</h2>
+                  <p class="panel-sub">Register directly with duplicate protection</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-goto="events">View All</button>
+              </div>
+              <div id="dashboardEventsList" class="stack-list">
+                <div class="loading-state">Loading upcoming events...</div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIEW 2: ANNOUNCEMENTS -->
+        <section id="view-announcements" class="view">
+          <div class="two-col-layout">
+            <section class="glass-card panel form-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Publish Announcement</h2>
+                  <p class="panel-sub">Broadcast verified notices to all students</p>
+                </div>
+              </div>
+              <form id="announcementForm" class="app-form" novalidate>
+                <div class="form-group">
+                  <label for="annTitle">Title</label>
+                  <input id="annTitle" type="text" placeholder="e.g., Mid-Semester Exam Schedule Released" required />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="annCategory">Category</label>
+                    <select id="annCategory" required>
+                      <option value="Academic">Academic</option>
+                      <option value="Events">Events</option>
+                      <option value="Administrative">Administrative</option>
+                      <option value="Clubs">Clubs</option>
+                      <option value="Hostel">Hostel</option>
+                      <option value="Placements">Placements</option>
+                      <option value="General">General</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="annAuthor">Posted By</label>
+                    <input id="annAuthor" type="text" placeholder="e.g., Academic Office" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="annDescription">Description</label>
+                  <textarea
+                    id="annDescription"
+                    rows="5"
+                    placeholder="Write the full announcement details, dates, and instructions..."
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" id="annSubmitBtn" class="btn btn-primary btn-full">
+                  <span>Publish Announcement</span>
+                </button>
+              </form>
+            </section>
+
+            <section class="glass-card panel list-panel">
+              <div class="panel-header wrap-header">
+                <div>
+                  <h2>Campus Announcements</h2>
+                  <p class="panel-sub">Click "AI Summarize" on any notice for a quick TL;DR</p>
+                </div>
+                <div class="filter-controls">
+                  <input
+                    id="annSearchInput"
+                    type="search"
+                    class="search-input"
+                    placeholder="Search announcements..."
+                  />
+                  <select id="annCategoryFilter" class="filter-select" aria-label="Filter announcements by category">
+                    <option value="All">All Categories</option>
+                    <option value="Academic">Academic</option>
+                    <option value="Events">Events</option>
+                    <option value="Administrative">Administrative</option>
+                    <option value="Clubs">Clubs</option>
+                    <option value="Hostel">Hostel</option>
+                    <option value="Placements">Placements</option>
+                    <option value="General">General</option>
+                  </select>
+                </div>
+              </div>
+              <div id="announcementsList" class="cards-stack">
+                <div class="loading-state">Loading announcements...</div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIEW 3: CAMPUS EVENTS -->
+        <section id="view-events" class="view">
+          <div class="two-col-layout">
+            <section class="glass-card panel form-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Create Campus Event</h2>
+                  <p class="panel-sub">Host workshops, fests, hackathons &amp; talks</p>
+                </div>
+              </div>
+              <form id="eventForm" class="app-form" novalidate>
+                <div class="form-group">
+                  <label for="eventTitle">Event Title</label>
+                  <input id="eventTitle" type="text" placeholder="e.g., AI & Cloud Buildathon 2026" required />
+                </div>
+                <div class="form-group">
+                  <label for="eventVenue">Venue</label>
+                  <input id="eventVenue" type="text" placeholder="e.g., Innovation Auditorium, Block C" required />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="eventDate">Date &amp; Time</label>
+                    <input id="eventDate" type="datetime-local" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="eventCapacity">Capacity (optional)</label>
+                    <input id="eventCapacity" type="number" min="1" placeholder="e.g., 120" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="eventOrganizer">Organizer</label>
+                  <input id="eventOrganizer" type="text" placeholder="e.g., IEEE Student Branch" />
+                </div>
+                <div class="form-group">
+                  <label for="eventDescription">Description</label>
+                  <textarea
+                    id="eventDescription"
+                    rows="4"
+                    placeholder="Agenda, eligibility, prizes, and what students should bring..."
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" id="eventSubmitBtn" class="btn btn-primary btn-full">
+                  <span>Create Event</span>
+                </button>
+              </form>
+            </section>
+
+            <section class="glass-card panel list-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Campus Events Directory</h2>
+                  <p class="panel-sub">Live registration counts persisted in MongoDB</p>
+                </div>
+              </div>
+              <div id="eventsList" class="cards-grid">
+                <div class="loading-state">Loading campus events...</div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIEW 4: LOST & FOUND -->
+        <section id="view-lost-found" class="view">
+          <div class="two-col-layout">
+            <section class="glass-card panel form-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Submit Lost / Found Report</h2>
+                  <p class="panel-sub">Help reunite students with misplaced belongings</p>
+                </div>
+              </div>
+              <form id="lostFoundForm" class="app-form" novalidate>
+                <div class="form-group">
+                  <label>Report Type</label>
+                  <div class="segmented-control">
+                    <label class="segment">
+                      <input type="radio" name="lfType" value="lost" checked />
+                      <span>Lost Item</span>
+                    </label>
+                    <label class="segment">
+                      <input type="radio" name="lfType" value="found" />
+                      <span>Found Item</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="lfItemName">Item Name</label>
+                  <input id="lfItemName" type="text" placeholder="e.g., Blue Hydro Flask / Student ID Card" required />
+                </div>
+                <div class="form-group">
+                  <label for="lfLocation">Location</label>
+                  <input id="lfLocation" type="text" placeholder="e.g., Central Library 2nd Floor" required />
+                </div>
+                <div class="form-group">
+                  <label for="lfContact">Contact Details</label>
+                  <input id="lfContact" type="text" placeholder="e.g., rahul@campus.edu / +91 98xxxxxx10" required />
+                </div>
+                <div class="form-group">
+                  <label for="lfDescription">Description</label>
+                  <textarea
+                    id="lfDescription"
+                    rows="4"
+                    placeholder="Color, brand, stickers, or identifying details..."
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" id="lfSubmitBtn" class="btn btn-primary btn-full">
+                  <span>Submit Report</span>
+                </button>
+              </form>
+            </section>
+
+            <section class="glass-card panel list-panel">
+              <div class="panel-header wrap-header">
+                <div>
+                  <h2>Lost &amp; Found Board</h2>
+                  <p class="panel-sub">Filter by lost, found, or resolved items</p>
+                </div>
+                <div class="pill-tabs" id="lfFilterTabs">
+                  <button class="pill-tab active" data-lf-filter="all">All</button>
+                  <button class="pill-tab" data-lf-filter="lost">Lost</button>
+                  <button class="pill-tab" data-lf-filter="found">Found</button>
+                  <button class="pill-tab" data-lf-filter="resolved">Resolved</button>
+                </div>
+              </div>
+              <div id="lostFoundList" class="cards-grid">
+                <div class="loading-state">Loading lost &amp; found items...</div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIEW 5: REPORT AN ISSUE -->
+        <section id="view-issues" class="view">
+          <div class="two-col-layout">
+            <section class="glass-card panel form-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Report Campus Issue</h2>
+                  <p class="panel-sub">Flag infrastructure, Wi-Fi, hostel, or safety issues</p>
+                </div>
+              </div>
+              <form id="issueForm" class="app-form" novalidate>
+                <div class="form-group">
+                  <label for="issueCategory">Category</label>
+                  <select id="issueCategory" required>
+                    <option value="Wi-Fi & IT">Wi-Fi &amp; IT</option>
+                    <option value="Hostel & Mess">Hostel &amp; Mess</option>
+                    <option value="Classrooms & Labs">Classrooms &amp; Labs</option>
+                    <option value="Safety & Security">Safety &amp; Security</option>
+                    <option value="Cleanliness">Cleanliness</option>
+                    <option value="Electrical & Plumbing">Electrical &amp; Plumbing</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="issueLocation">Exact Location</label>
+                  <input id="issueLocation" type="text" placeholder="e.g., Hostel Block B, Room 304 Corridor" required />
+                </div>
+                <div class="form-group">
+                  <label for="issueReporter">Your Name (optional)</label>
+                  <input id="issueReporter" type="text" placeholder="Leave blank for Anonymous Student" />
+                </div>
+                <div class="form-group">
+                  <label for="issueDescription">Issue Description</label>
+                  <textarea
+                    id="issueDescription"
+                    rows="4"
+                    placeholder="Describe the issue clearly so campus maintenance can resolve it quickly..."
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" id="issueSubmitBtn" class="btn btn-primary btn-full">
+                  <span>Submit Complaint</span>
+                </button>
+              </form>
+            </section>
+
+            <section class="glass-card panel list-panel">
+              <div class="panel-header wrap-header">
+                <div>
+                  <h2>Issue Tracker</h2>
+                  <p class="panel-sub">Live complaint status tracking</p>
+                </div>
+                <select id="issueStatusFilter" class="filter-select" aria-label="Filter issues by status">
+                  <option value="All">All Statuses</option>
+                  <option value="Open">Open</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </div>
+              <div id="issuesList" class="cards-stack">
+                <div class="loading-state">Loading campus issues...</div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIEW 6: GEMINI AI SUMMARIZER -->
+        <section id="view-ai" class="view">
+          <div class="ai-layout">
+            <section class="glass-card panel">
+              <div class="panel-header wrap-header">
+                <div>
+                  <h2>Gemini AI Announcement Summarizer</h2>
+                  <p class="panel-sub">Turn lengthy campus circulars into clear bullet points &amp; action items</p>
+                </div>
+                <span id="aiViewStatusPill" class="badge badge-neutral">Checking AI status...</span>
+              </div>
+
+              <div id="aiConfigAlert" class="inline-alert hidden"></div>
+
+              <form id="aiForm" class="app-form" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="aiAnnouncementPicker">Load Existing Announcement (optional)</label>
+                    <select id="aiAnnouncementPicker">
+                      <option value="">— Paste custom text or pick an announcement —</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="aiTitleInput">Announcement Title (optional)</label>
+                    <input id="aiTitleInput" type="text" placeholder="e.g., End-Semester Registration Notice" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="aiTextInput">Announcement Text</label>
+                  <textarea
+                    id="aiTextInput"
+                    rows="8"
+                    placeholder="Paste a long campus announcement, circular, or email notice here (at least 20 characters)..."
+                    required
+                  ></textarea>
+                </div>
+                <div class="form-actions-row">
+                  <button type="button" id="aiClearBtn" class="btn btn-ghost">Clear</button>
+                  <button type="submit" id="aiSubmitBtn" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+                    </svg>
+                    <span>Summarize with Gemini</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <section class="glass-card panel ai-output-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>AI Summary Output</h2>
+                  <p class="panel-sub">Generated securely on the backend via Google GenAI SDK</p>
+                </div>
+                <button id="copySummaryBtn" class="btn btn-ghost btn-sm hidden">Copy Summary</button>
+              </div>
+              <div id="aiResultBox" class="ai-result-box">
+                <div class="empty-state">
+                  <div class="empty-icon">✦</div>
+                  <h3>Ready to Summarize</h3>
+                  <p>Paste an announcement on the left or click "AI Summarize" on any notice to generate a concise summary.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Event Registration Modal -->
+  <div id="registerModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle">
+    <div class="modal-backdrop" data-close-modal="registerModal"></div>
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="registerModalTitle">Register for Event</h2>
+          <p id="registerModalEventName" class="panel-sub"></p>
+        </div>
+        <button class="icon-btn" data-close-modal="registerModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <form id="registerForm" class="app-form" novalidate>
+        <input type="hidden" id="registerEventId" />
+        <div class="form-group">
+          <label for="regStudentName">Full Name</label>
+          <input id="regStudentName" type="text" placeholder="e.g., Ananya Sharma" required />
+        </div>
+        <div class="form-group">
+          <label for="regStudentEmail">College Email</label>
+          <input id="regStudentEmail" type="email" placeholder="e.g., ananya@campus.edu" required />
+        </div>
+        <div class="form-group">
+          <label for="regStudentId">Student ID / Roll No. (optional)</label>
+          <input id="regStudentId" type="text" placeholder="e.g., CS2026-042" />
+        </div>
+        <div id="registerErrorBox" class="inline-alert alert-error hidden"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="registerModal">Cancel</button>
+          <button type="submit" id="regSubmitBtn" class="btn btn-primary">Confirm Registration</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Event Attendees Modal -->
+  <div id="attendeesModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="attendeesModalTitle">
+    <div class="modal-backdrop" data-close-modal="attendeesModal"></div>
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="attendeesModalTitle">Registered Students</h2>
+          <p id="attendeesModalSubtitle" class="panel-sub"></p>
+        </div>
+        <button class="icon-btn" data-close-modal="attendeesModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div id="attendeesModalBody" class="attendees-list">
+        <div class="loading-state">Loading attendees...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
