@@ -248,7 +248,7 @@ function syncAiViewStatus() {
 
   if (state.health.ai?.configured) {
     pill.className = 'badge badge-emerald';
-    pill.textContent = `Gemini Ready (${state.health.ai.model || 'gemini-2.5-flash'})`;
+    pill.textContent = `Gemini Ready (${state.health.ai.model || 'gemini-3.8-flash'})`;
     alertBox.classList.add('hidden');
     alertBox.innerHTML = '';
   } else {
@@ -876,7 +876,7 @@ async function summarizeText(title, text) {
     resultBox.innerHTML = `
       <div class="ai-meta-bar">
         <span>✦ Gemini Summary</span>
-        <span>Model: ${escapeHtml(data.model || 'gemini-2.5-flash')}</span>
+        <span>Model: ${escapeHtml(data.model || 'gemini-3.8-flash')}</span>
       </div>
       <div class="ai-summary-text">${escapeHtml(data.summary)}</div>
     `;

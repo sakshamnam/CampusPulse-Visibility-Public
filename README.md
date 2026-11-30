@@ -61,7 +61,7 @@ CampusPulse/
    - Submit campus complaints with category, location, optional reporter name, and description.
    - Track and update complaint status (`Open`, `In Progress`, `Resolved`).
 6. **Google Gemini AI Announcement Summarizer**
-   - Summarizes lengthy campus notices securely on the backend using the official `@google/genai` SDK (`gemini-2.5-flash` by default).
+   - Summarizes lengthy campus notices securely on the backend using the official `@google/genai` SDK (`gemini-3.8-flash` by default).
    - If `GEMINI_API_KEY` is missing, displays a clear configuration message without simulated/fake output.
 
 ---
@@ -97,7 +97,7 @@ Required variables in `backend/.env`:
 PORT=5001
 MONGO_URI=mongodb+srv://<username>:<password>@<cluster-url>/campuspulse?retryWrites=true&w=majority
 GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.8-flash
 ```
 
 ### 3. Start the Backend Server (Port 5001)

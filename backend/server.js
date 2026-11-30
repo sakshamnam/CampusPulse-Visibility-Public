@@ -62,7 +62,7 @@ app.get('/api/health', (req, res) => {
     },
     ai: {
       configured: aiConfigured,
-      model: (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim(),
+      model: (process.env.GEMINI_MODEL || 'gemini-3.8-flash').trim(),
     },
   });
 });

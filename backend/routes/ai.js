@@ -3,7 +3,7 @@ const { GoogleGenAI } = require('@google/genai');
 
 const router = express.Router();
 
-const DEFAULT_MODEL = 'gemini-2.5-flash';
+const DEFAULT_MODEL = 'gemini-3.8-flash';
 
 function isGeminiConfigured() {
   const key = process.env.GEMINI_API_KEY;
